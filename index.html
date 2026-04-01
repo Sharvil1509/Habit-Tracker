@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Personal Habit Tracker with Data Insights</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Montserrat:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"/>
+  <script src="https://kit.fontawesome.com/2c36e9b7b6.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Build Better Habits with Data.</h1>
+      <p class="subtitle">A C++-based Personal Habit Tracker that analyzes your daily progress using Data Structures and Algorithms.</p>
+      <div class="hero-buttons">
+  <a href="#features" class="btn">Explore Features</a>
+  <a href="Habit_Tracker.cpp" download class="btn btn-outline">View Code</a>
+  <a href="Project_Report.pdf" target="_blank" class="btn btn-outline">Project Report</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=600&q=80" alt="Habit Illustration"/>
+    </div>
+  </header>
+
+  <section class="habit-actions highlight-section" id="habit-actions">
+    <div class="habit-actions-bg"></div>
+    <h2><span class="icon-flame">🔥</span> Try the Habit Tracker <span class="icon-flame">🔥</span></h2>
+    <p class="habit-actions-desc">Experience the core features of the Habit Tracker right here! Add, log, analyze, and rank your habits interactively.</p>
+    <div class="actions-grid">
+      <button class="btn btn-action" onclick="showAddHabit()"><i class="fas fa-plus-circle"></i> Add Habit</button>
+      <button class="btn btn-action" onclick="showLogProgress()"><i class="fas fa-pen"></i> Log Progress</button>
+      <button class="btn btn-action" onclick="showStats()"><i class="fas fa-chart-bar"></i> Show Habit Stats</button>
+      <button class="btn btn-action" onclick="rankHabits()"><i class="fas fa-trophy"></i> Rank Habits</button>
+      <button class="btn btn-action" onclick="undoLast()"><i class="fas fa-undo"></i> Undo Last Entry</button>
+      <button class="btn btn-action" onclick="saveData()"><i class="fas fa-save"></i> Save &amp; Exit</button>
+    </div>
+    <div id="habit-forms">
+      <!-- Add Habit Form -->
+      <form id="add-habit-form" class="habit-form" style="display:none" onsubmit="addHabit(event)">
+        <h3>Add Habit</h3>
+        <div id="add-habit-result" class="habit-result" style="margin-bottom:0.5em;"></div>
+        <input type="text" id="habit-name" placeholder="Habit name (e.g., Exercise)" required autocomplete="off" />
+        <button type="submit" class="btn">Add</button>
+        <button type="button" class="btn btn-outline" onclick="hideForms()">Cancel</button>
+      </form>
+      <!-- Log Progress Form -->
+      <form id="log-progress-form" class="habit-form" style="display:none" onsubmit="logProgress(event)">
+        <h3>Log Progress</h3>
+        <input type="text" id="log-habit-name" placeholder="Habit name (e.g., Exercise)" required />
+        <input type="date" id="log-habit-date" required />
+        <div class="checkbox-row">
+          <input type="checkbox" id="log-habit-done" />
+          <label for="log-habit-done" style="margin-left:0.5em;">Completed</label>
+        </div>
+        <button type="submit" class="btn">Log</button>
+        <button type="button" class="btn btn-outline" onclick="hideForms()">Cancel</button>
+      </form>
+    </div>
+    <div id="habit-result" class="habit-result"></div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about-text">
+      <h2>About Project</h2>
+      <p>This console-based Habit Tracker is built using C++ and applies data structures like Hash Maps, Stacks, and Heaps to store and analyze habits efficiently.</p>
+    </div>
+    <div class="about-image">
+      <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=600&q=80" alt="Coding Illustration"/>
+    </div>
+  </section>
+
+  <section class="gallery" id="gallery">
+    <h2>Habit Gallery</h2>
+    <div class="gallery-grid">
+      <div class="habit-card">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Football"/>
+        <span>⚽ Football</span>
+      </div>
+      <div class="habit-card">
+        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=400&q=80" alt="Exercise"/>
+        <span>🏃 Exercise</span>
+      </div>
+      <div class="habit-card">
+        <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=400&q=80" alt="Reading"/>
+        <span>📚 Reading</span>
+      </div>
+      <div class="habit-card">
+        <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80" alt="Meditation"/>
+        <span>🧘 Meditation</span>
+      </div>
+      <div class="habit-card">
+        <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80" alt="Art"/>
+        <span>🎨 Art / Creativity</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <h2>Features</h2>
+    <div class="features-grid">
+      <div class="feature-card"><i class="fas fa-tasks"></i> Track Multiple Habits</div>
+      <div class="feature-card"><i class="fas fa-calendar-check"></i> Log Daily Progress</div>
+      <div class="feature-card"><i class="fas fa-chart-line"></i> Analyze Completion Rates</div>
+      <div class="feature-card"><i class="fas fa-undo"></i> Undo Mistakes Instantly</div>
+      <div class="feature-card"><i class="fas fa-trophy"></i> Rank Habits by Consistency</div>
+      <div class="feature-card"><i class="fas fa-save"></i> Save & Load Data Automatically</div>
+    </div>
+  </section>
+
+  <section class="tech-stack" id="tech">
+    <h2>Technology Stack</h2>
+    <div class="tech-icons">
+      <span><i class="fab fa-cuttlefish"></i> C++</span>
+      <span><i class="fas fa-code"></i> STL</span>
+      <span><i class="fas fa-database"></i> File Handling</span>
+    </div>
+    <p>C++, STL (Vectors, Hash Maps, Stacks, Priority Queues), File Handling.</p>
+  </section>
+
+  <section class="developer" id="developer">
+    <h2>Developer Info</h2>
+    <p><strong>Sharvil Nikam</strong> | B.Tech IT </p>
+    <p>Developed as a Data Structures and Algorithms Mini-Project.</p>
+    <p>AISSMS IOIT Pune </p>
+    <div class="social-links">
+      <a href="https://github.com/yourusername" target="_blank"><i class="fab fa-github"></i></a>
+      <!-- Add more social links if needed -->
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-gradient"></div>
+    <p>© 2025 Personal Habit Tracker </p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

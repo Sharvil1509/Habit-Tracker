@@ -1,0 +1,22 @@
+# Ignore build and OS files
+*.exe
+*.o
+*.obj
+*.out
+*.log
+.DS_Store
+Thumbs.db
+
+# Ignore data and backup files
+habit_data.txt
+*.bak
+
+# Ignore VS Code settings
+.vscode/
+
+# Ignore report output (optional, remove if you want to track reports)
+Project_Report.pdf
+Project_Report.docx
+
+# Node/npm (if ever used)
+node_modules/
